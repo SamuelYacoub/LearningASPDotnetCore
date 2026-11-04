@@ -4,10 +4,10 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
 {
     public class HomeController : Controller
     {
-        [Route("/bookstore")]
-        public IActionResult GetBook()
+        [Route("/bookstore/{bookid:int?}/{isloggedin:bool?}")]
+        public IActionResult GetBook( int? bookid,bool? isloggedin)
         {
-            if (!HttpContext.Request.Query.ContainsKey("isloggedin")) {
+            if (isloggedin==null) {
 
                 // not logged in 
                 //    HttpContext.Response.StatusCode=400;
@@ -18,9 +18,8 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
                 return BadRequest("an unauthenticated access");
                 
             }
-            string? isLoggedIn = Convert.ToString(HttpContext.Request.Query["isloggedin"]);
 
-            if (string.IsNullOrEmpty(isLoggedIn))
+            if (isloggedin.HasValue==false)
             {
 
                 //// not logged in 
@@ -30,7 +29,7 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
                 return BadRequest("an unauthenticated access");
             }
 
-            if ((isLoggedIn!="true"))
+            if ((isloggedin != true))
             {
 
                 // not logged in 
@@ -42,7 +41,7 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
             }
 
             // no id is supplied 
-            if (!HttpContext.Request.Query.ContainsKey("bookid")) {
+            if (bookid==null) {
                 //HttpContext.Response.StatusCode = 400;
 
                // return new ContentResult() { Content = "You Missed the Book ID you want ", ContentType = "text/plain" };
@@ -53,7 +52,7 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
             int bookId = Convert.ToInt32(HttpContext.Request.Query["bookid"]);
             // no id is supplied 
 
-            if (string.IsNullOrEmpty(Convert.ToString(HttpContext.Request.Query["bookid"]))) {
+            if (bookid.HasValue==false){
                 HttpContext.Response.StatusCode = 400;
 
                 return new ContentResult() { Content = "You Missed the Book ID you want ", ContentType = "text/plain" };
@@ -64,7 +63,7 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
             // id exceeds the minimum range of 1 
 
 
-            if (bookId < 0) { 
+            if (bookid < 0) { 
                 HttpContext.Response.StatusCode=400;
 
                 return new ContentResult() { Content = "You entered Book ID Wrong should be positive", ContentType = "text/plain" };
@@ -74,7 +73,7 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
             }
             // id exceeds the maximum range of 1000
 
-            if (bookId > 1000) { 
+            if (bookid > 1000) { 
                 HttpContext.Response.StatusCode=400;
 
                 return new ContentResult() { Content = "You entered Book ID Wrong shouldn't  be greater than 1000 ", ContentType = "text/plain" };
@@ -88,7 +87,7 @@ namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
             // return new RedirectToActionResult("RetreiveBook", "Store", new {}, true);
             //return RedirectPermanent("book/store");
             //return  RedirectPermanent("https://www.youtube.com");
-            return LocalRedirectPermanent("book/store");
+            return LocalRedirectPermanent("/book/store");
 
 
         }
