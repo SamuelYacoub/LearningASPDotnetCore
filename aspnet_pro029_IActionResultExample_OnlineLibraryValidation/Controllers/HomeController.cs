@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Models;
 
 namespace aspnet_pro029_IActionResultExample_OnlineLibraryValidation.Controllers
 {
     public class HomeController : Controller
     {
         [Route("/bookstore/{bookid:int?}/{isloggedin:bool?}")]
-        public IActionResult GetBook( int? bookid,bool? isloggedin)
+        public IActionResult GetBook( [FromQuery] int? bookid, [FromRoute] bool? isloggedin,Book book)
         {
             if (isloggedin==null) {
 
