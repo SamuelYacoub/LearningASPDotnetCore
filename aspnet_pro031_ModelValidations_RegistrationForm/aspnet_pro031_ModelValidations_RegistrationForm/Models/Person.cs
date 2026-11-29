@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
+using aspnet_pro031_ModelValidations_RegistrationForm.CustomValidators;
 namespace aspnet_pro031_ModelValidations_RegistrationForm.Models
 {
     public class Person
@@ -34,10 +34,14 @@ namespace aspnet_pro031_ModelValidations_RegistrationForm.Models
         
         public double? Price {  get; set; }
 
+        [MinimumYearValidationAttribute(2015,ErrorMessage="Date of Birth Shouldn't be less than {0}")]
+        public DateTime DateOfBirth {  get; set; }
+
         public override string ToString()
         {
-            return $"Person info, Name: {PersonName}  ,Email:{Email}  ,Phone:{Phone}  ,Password:{Password}  ,PasswordConfirm:{ConfirmPassword}  ,Price:{Price}";
+            return $"Person info, Name: {PersonName}  ,Email:{Email}  ,Phone:{Phone}  ,Password:{Password}  ,PasswordConfirm:{ConfirmPassword}  ,Price:{Price} , Date of Birth{DateOfBirth}";
         }
 
     }
 }
+ 
