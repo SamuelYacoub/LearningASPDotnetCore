@@ -6,7 +6,7 @@ namespace aspnet_pro031_ModelValidations_RegistrationForm.Controllers
     public class HomeController : Controller
     {
         [Route("register")]
-        public IActionResult Index(Person person)
+        public IActionResult Index([FromBody] Person person)
         {
 
             if (!ModelState.IsValid) {
