@@ -5,7 +5,7 @@ namespace aspnet_pro031_ModelValidations_RegistrationForm
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            builder.Services.AddControllers();
+            builder.Services.AddControllers().AddXmlSerializerFormatters();
             var app = builder.Build();
 
             app.UseStaticFiles();
